@@ -1,0 +1,132 @@
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+
+  // Angular Material 3 theme (green palette, Inter typography)
+  @include mat.theme((
+    color: mat.$green-palette,
+    typography: Inter,
+    density: 0
+  ));
+
+  // PISICloud brand colors
+  --primary: #159447;
+  --primary-dark: #0b6330;
+  --secondary: #20c997;
+  --dark: #142b20;
+  --muted: #687b70;
+  --light: #f2f8f3;
+
+  // Map brand green onto Material tokens
+  --mat-sys-primary: #159447;
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: #e6f5eb;
+  --mat-sys-on-primary-container: #0b6330;
+
+  // Button shape (rounded rectangle instead of pill)
+  --mat-button-filled-container-shape: 8px;
+  --mat-button-outlined-container-shape: 8px;
+  --mat-button-text-container-shape: 8px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+// ---------- Layout helpers ----------
+
+.container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.section {
+  padding: 95px 0;
+  scroll-margin-top: 68px;
+}
+
+.section-light {
+  background: var(--light);
+}
+
+.grid {
+  display: grid;
+  gap: 24px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-6 { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+
+@media (max-width: 991px) {
+  .section { padding: 70px 0; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-6 { grid-template-columns: repeat(3, 1fr); }
+  .grid-3 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 575px) {
+  .grid-2,
+  .grid-4 { grid-template-columns: 1fr; }
+  .grid-6 { grid-template-columns: repeat(2, 1fr); }
+}
+
+// ---------- Typography helpers ----------
+
+.section-label {
+  display: block;
+  margin-bottom: 15px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.25;
+}
+
+.section-desc {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.section-head {
+  max-width: 760px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+// ---------- Buttons ----------
+
+.btn-lg {
+  --mat-button-filled-container-height: 48px;
+  --mat-button-outlined-container-height: 48px;
+  --mat-button-filled-horizontal-padding: 26px;
+  --mat-button-outlined-horizontal-padding: 26px;
+  font-weight: 600;
+
+  .bi { margin-left: 8px; }
+}
+
+.btn-white {
+  --mat-button-filled-container-color: #ffffff;
+  --mat-button-filled-label-text-color: #159447;
+  --mat-button-filled-hover-state-layer-color: #159447;
+}

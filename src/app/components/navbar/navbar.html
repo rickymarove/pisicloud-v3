@@ -1,0 +1,45 @@
+<header #header class="site-header">
+  <div #headerInner class="site-container header-inner">
+    <a class="brand" [routerLink]="['/']" fragment="about" (click)="onNavLinkClick()">
+      PISI<span>Cloud</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        <i class="bi bi-list" aria-hidden="true"></i>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <ul #siteMenu id="site-menu" class="site-menu" popover="auto">
+        @for (link of links; track link.id) {
+          <li>
+            <a
+              class="nav-link"
+              [routerLink]="['/']"
+              [fragment]="link.id"
+              (click)="onNavLinkClick()"
+            >
+              {{ link.label }}
+            </a>
+          </li>
+        }
+        <li class="contact-item">
+          <a
+            class="contact-btn"
+            [routerLink]="['/']"
+            fragment="contact"
+            (click)="onNavLinkClick()"
+          >
+            Contact Us
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

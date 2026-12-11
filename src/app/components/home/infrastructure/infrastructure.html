@@ -1,0 +1,89 @@
+<section class="page-section bg-light" id="infrastructure">
+  <div class="site-container">
+    <div class="section-head">
+      <span class="section-label">DEDICATED CLOUD ARCHITECTURE</span>
+      <h2 class="section-title">
+        Cloud Technology.<br />
+        Independent Customer Resources.
+      </h2>
+      <p class="section-desc">
+        Every organization operates within its own dedicated PISICloud environment. This
+        architecture provides greater infrastructure independence and flexibility for enterprise
+        requirements.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      @for (item of architecture; track item.title) {
+        <article
+          class="h-full rounded-2xl bg-white p-[35px] text-center shadow-[0_2px_10px_rgba(20,43,32,0.08)]"
+        >
+          <div class="mb-[18px] text-[35px] text-primary">
+            <i [class]="'bi bi-' + item.icon" aria-hidden="true"></i>
+          </div>
+          <h4 class="mt-0 mb-3 text-[19px] font-bold">{{ item.title }}</h4>
+          <p class="m-0 text-[14px] leading-[1.8] text-muted">{{ item.text }}</p>
+        </article>
+      }
+    </div>
+
+    <!-- Custom module -->
+    <article
+      class="mt-12 scroll-mt-[84px] rounded-[18px] border-l-[5px] border-l-primary bg-white p-6 shadow-[0_2px_12px_rgba(20,43,32,0.08)] sm:p-10"
+      id="custom-module"
+    >
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[5fr_7fr]">
+        <div>
+          <span
+            class="mb-[18px] inline-block rounded-[30px] bg-primary-tint px-[14px] py-[7px] text-[11px] font-extrabold tracking-[1.5px] text-primary"
+          >
+            <i class="bi bi-puzzle mr-1" aria-hidden="true"></i> CUSTOM MODULE
+          </span>
+          <h3 class="m-0 text-[clamp(24px,3vw,31px)] leading-[1.3] font-extrabold tracking-[-1px]">
+            Built Around Your Specific Business Needs.
+          </h3>
+          <p class="mt-[15px] mb-[25px] text-[14px] leading-[1.9] text-muted">
+            Every company has HR processes that standard software cannot fully cover. Because each
+            customer runs on a dedicated application and database, PISICloud can be extended with
+            custom modules developed specifically for your organization, without affecting any other
+            customer.
+          </p>
+          <a
+            class="btn-primary"
+            [href]="'mailto:' + email + '?subject=PISICloud%20Custom%20Module%20Request'"
+          >
+            Request a Custom Module <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          @for (item of customModules; track item.title) {
+            <div
+              class="flex gap-[14px] rounded-xl border border-transparent bg-light p-[18px] transition-colors duration-300 hover:border-primary hover:bg-white"
+            >
+              <i
+                [class]="'bi bi-' + item.icon + ' text-[24px] leading-[1.2] text-primary'"
+                aria-hidden="true"
+              ></i>
+              <div>
+                <h5 class="mt-0 mb-[5px] text-[15px] font-bold">{{ item.title }}</h5>
+                <p class="m-0 text-[12.5px] leading-[1.6] text-muted">{{ item.text }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </article>
+
+    <div class="mt-12 text-center">
+      <div class="inline-block rounded-2xl bg-white p-6 shadow-[0_2px_10px_rgba(20,43,32,0.08)]">
+        <i class="bi bi-info-circle mr-2 text-primary" aria-hidden="true"></i>
+        <strong>One Customer. One Dedicated Environment.</strong>
+        <p class="mt-2 mb-0 text-[13px] text-muted">
+          Customer application and database resources remain separate from other customer
+          environments.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

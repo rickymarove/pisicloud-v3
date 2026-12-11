@@ -1,0 +1,32 @@
+<section class="page-section bg-dark text-white">
+  <div class="site-container">
+    <div class="mb-12 max-w-[760px]">
+      <span class="section-label">A DIFFERENT CLOUD APPROACH</span>
+      <h2 class="section-title text-white">
+        Not Traditional Shared SaaS.<br />
+        Your Own Dedicated Environment.
+      </h2>
+      <p class="section-desc !text-[#c1d6c8]">
+        Unlike conventional multi-tenant SaaS platforms where multiple customers share a common
+        application environment, PISICloud provides dedicated application and database resources for
+        each customer.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      @for (item of items; track item.title) {
+        <article
+          class="h-full rounded-[14px] border border-white/12 bg-white/[0.055] p-[30px] text-white transition-all duration-300 hover:-translate-y-[5px] hover:bg-white/10"
+        >
+          <div
+            class="mb-[22px] flex size-[53px] items-center justify-center rounded-xl bg-secondary/15 text-[24px] text-secondary"
+          >
+            <i [class]="'bi bi-' + item.icon" aria-hidden="true"></i>
+          </div>
+          <h4 class="mt-0 mb-[13px] text-[19px] font-bold">{{ item.title }}</h4>
+          <p class="m-0 text-[14px] leading-[1.8] text-[#c1d6c8]">{{ item.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

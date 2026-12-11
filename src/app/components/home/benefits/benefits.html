@@ -1,0 +1,30 @@
+<section class="page-section bg-light">
+  <div class="site-container grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+    <div>
+      <span class="section-label">WHY PISICLOUD</span>
+      <h2 class="section-title">The Best of Cloud. The Control of a Dedicated System.</h2>
+      <p class="section-desc">
+        Traditional on-premises systems require organizations to manage their own hardware,
+        infrastructure, maintenance and upgrades. Conventional shared SaaS platforms may not provide
+        the level of environment separation or customization some organizations require.
+      </p>
+      <p class="section-desc">
+        PISICloud offers an alternative: dedicated cloud resources for each customer, combined with
+        configurable access policies and integrated HR management.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      @for (item of items; track item.title) {
+        <article class="h-full rounded-2xl bg-white p-7 shadow-[0_2px_10px_rgba(20,43,32,0.08)]">
+          <i
+            [class]="'bi bi-' + item.icon + ' mb-[18px] block text-[35px] text-primary'"
+            aria-hidden="true"
+          ></i>
+          <h4 class="mt-0 mb-2.5 text-[19px] font-bold">{{ item.title }}</h4>
+          <p class="m-0 text-[14px] leading-[1.8] text-muted">{{ item.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

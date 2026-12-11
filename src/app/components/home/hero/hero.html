@@ -1,0 +1,50 @@
+<section class="hero scroll-mt-[68px] pt-[120px] pb-[100px] lg:pt-[155px]" id="about">
+  <div class="site-container grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+    <div>
+      <span
+        class="mb-[25px] inline-block rounded-[30px] bg-primary-tint px-4 py-[9px] text-[12px] font-bold tracking-[1px] text-primary"
+      >
+        NEXT GENERATION HR MANAGEMENT
+      </span>
+
+      <h1
+        class="m-0 text-[clamp(38px,5vw,62px)] leading-[1.14] font-extrabold tracking-[-2.5px] text-dark"
+      >
+        Your Complete HR Solution.
+        <span class="text-primary">Your Own Dedicated Cloud.</span>
+      </h1>
+
+      <p class="mt-[25px] mb-8 max-w-[570px] text-[17px] leading-[1.9] text-muted">
+        PISICloud is an integrated Human Resource Management platform that manages the complete
+        employee lifecycle, from recruitment and onboarding to payroll and employee offboarding.
+        Powered by dedicated cloud infrastructure, PISICloud combines the flexibility of cloud
+        technology with greater control over your company's data and access.
+      </p>
+
+      <div class="flex flex-wrap gap-3">
+        <a class="btn-primary" [routerLink]="['/']" fragment="contact">
+          Discover PISICloud <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <a class="btn-outline" [routerLink]="['/']" fragment="infrastructure">Explore Features</a>
+      </div>
+
+      <div class="mt-[45px] flex flex-wrap gap-[35px]">
+        @for (stat of stats; track stat.value) {
+          <div>
+            <strong class="block text-[22px] font-bold text-primary">{{ stat.value }}</strong>
+            <small class="text-[12px] text-muted">{{ stat.label }}</small>
+          </div>
+        }
+      </div>
+    </div>
+
+    <img
+      class="w-full rounded-[22px] shadow-[0_25px_70px_rgba(20,60,120,0.15)]"
+      src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85"
+      alt="Modern corporate workplace"
+      width="1100"
+      height="733"
+      fetchpriority="high"
+    />
+  </div>
+</section>

@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(18, 184, 166, 0.14), transparent 28%),
+    linear-gradient(135deg, #f2f8f3, #ffffff 65%);
+}

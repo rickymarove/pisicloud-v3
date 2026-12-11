@@ -1,0 +1,59 @@
+<footer class="bg-footer pt-[55px] pb-[25px] text-white">
+  <div class="site-container">
+    <div class="grid grid-cols-2 gap-6 lg:grid-cols-[5fr_3fr_4fr]">
+      <div class="col-span-2 lg:col-span-1">
+        <a
+          class="text-[25px] font-extrabold tracking-[-1px] text-white no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+          [routerLink]="['/']"
+          fragment="about"
+        >
+          PISI<span class="text-secondary">Cloud</span>
+        </a>
+        <p class="mt-4 mb-0 text-[13px] leading-[1.9] text-[#aab7ca]">
+          An integrated Human Resource Management solution powered by dedicated cloud
+          infrastructure. Designed for organizations that need the benefits of cloud technology with
+          greater control over their own resources and data.
+        </p>
+      </div>
+
+      <div>
+        <h6 class="mt-0 mb-5 text-[16px] font-bold text-white">Explore</h6>
+        <ul class="m-0 list-none p-0">
+          @for (link of links; track link.id) {
+            <li>
+              <a
+                class="text-[13px] leading-[1.9] text-[#aab7ca] no-underline transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+                [routerLink]="['/']"
+                [fragment]="link.id"
+              >
+                {{ link.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h6 class="mt-0 mb-5 text-[16px] font-bold text-white">Contact</h6>
+        <p class="m-0 text-[13px] leading-[1.9] text-[#aab7ca]">
+          <i class="bi bi-envelope mr-2" aria-hidden="true"></i>
+          <a
+            class="text-[#aab7ca] no-underline transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
+            [href]="'mailto:' + email"
+          >
+            {{ email }}
+          </a>
+        </p>
+        <p class="m-0 text-[13px] leading-[1.9] text-[#aab7ca]">
+          <i class="bi bi-globe mr-2" aria-hidden="true"></i>{{ company }}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-white/16 pt-5 text-center">
+      <p class="m-0 text-[13px] leading-[1.9] text-[#aab7ca]">
+        &copy; {{ year }} {{ company }}. All Rights Reserved. | PISICloud
+      </p>
+    </div>
+  </div>
+</footer>

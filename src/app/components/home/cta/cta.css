@@ -1,0 +1,7 @@
+:host {
+  display: block;
+}
+
+.cta {
+  background: linear-gradient(120deg, #0b6330, #159447);
+}

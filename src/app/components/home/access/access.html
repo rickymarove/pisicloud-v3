@@ -1,0 +1,42 @@
+<section class="page-section" id="access">
+  <div class="site-container">
+    <div class="mb-12 max-w-[760px]">
+      <span class="section-label">FLEXIBLE ACCESS MANAGEMENT</span>
+      <h2 class="section-title">Cloud Convenience with Location-Based Access Control.</h2>
+      <p class="section-desc">
+        Not every organization wants unrestricted access to its HR system from everywhere. PISICloud
+        can be configured with location-based access policies, allowing organizations to define
+        where authorized users can access the system.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      @for (loc of locations; track loc.title) {
+        <article
+          class="h-full overflow-hidden rounded-[15px] bg-white shadow-[0_2px_12px_rgba(20,43,32,0.08)] transition-transform duration-300 hover:-translate-y-1.5"
+        >
+          <img
+            class="h-[210px] w-full object-cover"
+            [src]="loc.image"
+            [alt]="loc.alt"
+            width="800"
+            height="533"
+            loading="lazy"
+          />
+          <div class="p-[25px]">
+            <h4 class="mt-0 mb-3 text-[19px] font-bold">
+              <i [class]="'bi bi-' + loc.icon + ' mr-2 text-primary'" aria-hidden="true"></i
+              >{{ loc.title }}
+            </h4>
+            <p class="m-0 text-[14px] leading-[1.8] text-muted">{{ loc.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+
+    <p class="mt-6 mb-0 text-[13px] text-muted">
+      Location restrictions can be configured using supported network and access-control policies,
+      such as approved IP addresses or VPN connections.
+    </p>
+  </div>
+</section>

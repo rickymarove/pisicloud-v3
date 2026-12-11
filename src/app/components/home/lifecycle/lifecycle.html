@@ -1,0 +1,26 @@
+<section class="page-section bg-light">
+  <div class="site-container">
+    <div class="section-head">
+      <span class="section-label">COMPLETE HR MANAGEMENT</span>
+      <h2 class="section-title">Manage the Entire Employee Lifecycle.</h2>
+      <p class="section-desc">
+        From the first recruitment process to the final employee offboarding process, PISICloud
+        brings your HR operations together in one integrated platform.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      @for (step of steps; track step.title) {
+        <div class="px-3 py-[25px] text-center">
+          <div
+            class="mx-auto mb-5 flex size-[75px] items-center justify-center rounded-full bg-white text-[30px] text-primary shadow-[0_8px_25px_rgba(20,50,100,0.08)]"
+          >
+            <i [class]="'bi bi-' + step.icon" aria-hidden="true"></i>
+          </div>
+          <h5 class="mt-0 mb-1.5 text-[15px] font-bold">{{ step.title }}</h5>
+          <p class="m-0 text-[12px] text-muted">{{ step.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

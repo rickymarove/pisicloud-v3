@@ -1,3 +1,78 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --color-primary: #159447;
+  --color-primary-dark: #0b6330;
+  --color-primary-tint: #e6f5eb;
+  --color-secondary: #20c997;
+  --color-dark: #142b20;
+  --color-footer: #10291b;
+  --color-muted: #687b70;
+  --color-light: #f2f8f3;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-dark);
+    overflow-x: clip;
+  }
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-[1140px] px-4;
+  }
+
+  .page-section {
+    @apply scroll-mt-[68px] py-[70px] lg:py-[95px];
+  }
+
+  .section-label {
+    @apply mb-[15px] block text-[12px] font-extrabold tracking-[2px] text-primary uppercase;
+  }
+
+  .section-title {
+    @apply m-0 text-[clamp(29px,4vw,43px)] leading-[1.25] font-extrabold tracking-[-1.5px];
+  }
+
+  .section-desc {
+    @apply mt-4 mb-0 text-[15px] leading-[1.9] text-muted;
+  }
+
+  .section-head {
+    @apply mx-auto mb-[50px] max-w-[760px] text-center;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-[26px] py-3 text-[15px] font-semibold text-white no-underline transition-colors hover:bg-primary-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-primary/40 bg-transparent px-[26px] py-3 text-[15px] font-semibold text-primary no-underline transition-colors hover:border-primary hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+  }
+
+  .btn-white {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-white px-[26px] py-3 text-[15px] font-semibold text-primary no-underline transition-colors hover:bg-primary-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+}
+
+/* Keep unscoped so popovers stay hidden before polyfill loads on older browsers */
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
