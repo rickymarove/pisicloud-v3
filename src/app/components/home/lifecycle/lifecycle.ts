@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { IconText, LIFECYCLE } from '../../../data/site-data';
 
 @Component({
   selector: 'app-lifecycle',
   templateUrl: './lifecycle.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './lifecycle.css',
 })
 export class Lifecycle {

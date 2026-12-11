@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { COMPANY_NAME, CONTACT_EMAIL, NAV_LINKS, NavLink } from '../../data/site-data';
 
@@ -6,6 +6,7 @@ import { COMPANY_NAME, CONTACT_EMAIL, NAV_LINKS, NavLink } from '../../data/site
   selector: 'app-footer',
   imports: [RouterLink],
   templateUrl: './footer.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './footer.css',
 })
 export class Footer {

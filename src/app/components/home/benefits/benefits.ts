@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { BENEFITS, IconText } from '../../../data/site-data';
 
 @Component({
   selector: 'app-benefits',
   templateUrl: './benefits.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './benefits.css',
 })
 export class Benefits {

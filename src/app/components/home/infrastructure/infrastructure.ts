@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ARCHITECTURE, CONTACT_EMAIL, CUSTOM_MODULES, IconText } from '../../../data/site-data';
 
 @Component({
   selector: 'app-infrastructure',
   templateUrl: './infrastructure.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './infrastructure.css',
 })
 export class Infrastructure {

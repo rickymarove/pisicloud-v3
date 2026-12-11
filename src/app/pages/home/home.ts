@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Access } from '../../components/home/access/access';
 import { Benefits } from '../../components/home/benefits/benefits';
 import { Cta } from '../../components/home/cta/cta';
@@ -12,6 +12,7 @@ import { Lifecycle } from '../../components/home/lifecycle/lifecycle';
   selector: 'app-home',
   imports: [Hero, Difference, Infrastructure, Access, Lifecycle, HrModules, Benefits, Cta],
   templateUrl: './home.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.css',
 })
 export class Home {}

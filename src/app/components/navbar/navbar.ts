@@ -7,6 +7,7 @@ import {
   afterNextRender,
   inject,
   viewChild,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NAV_LINKS, NavLink } from '../../data/site-data';
@@ -15,6 +16,7 @@ import { NAV_LINKS, NavLink } from '../../data/site-data';
   selector: 'app-navbar',
   imports: [RouterLink],
   templateUrl: './navbar.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.css',
 })
 export class Navbar {
@@ -100,7 +102,11 @@ export class Navbar {
   ): void {
     const wasOpen = !this.isWide && this.isPopoverOpen(menu);
 
-    if (!forceMeasure && !this.isWide && header.getBoundingClientRect().width <= this.lastCollapsedWidth) {
+    if (
+      !forceMeasure &&
+      !this.isWide &&
+      header.getBoundingClientRect().width <= this.lastCollapsedWidth
+    ) {
       return;
     }
 

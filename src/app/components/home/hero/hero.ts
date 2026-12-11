@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { HERO_STATS, HeroStat } from '../../../data/site-data';
 
@@ -6,6 +6,7 @@ import { HERO_STATS, HeroStat } from '../../../data/site-data';
   selector: 'app-hero',
   imports: [RouterLink],
   templateUrl: './hero.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './hero.css',
 })
 export class Hero {
